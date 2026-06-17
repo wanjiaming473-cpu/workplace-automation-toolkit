@@ -1,0 +1,11 @@
+# Personal data — not tracked
+notes/
+日報存档/
+笔记/
+
+# Claude Code project files
+.claude/
+
+# Python
+__pycache__/
+*.pyc
