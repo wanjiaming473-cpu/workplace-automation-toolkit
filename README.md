@@ -1,32 +1,30 @@
 # workplace-automation-toolkit
 
-A personal collection of lightweight Python scripts for automating daily workplace routines — writing notes and generating weekly reports without manual copy-paste.
+Eliminate the end-of-week scramble: automatically create structured daily notes and compile them into a ready-to-send weekly report.
 
-## Tools
+## Features
 
-### `create_daily_note.py` — Daily Note Creator
-Creates a structured note file for today under the `notes/` folder.
+- **Zero-friction daily notes** — one command creates today's note with a pre-filled template; re-running never overwrites existing work
+- **Automatic weekly report** — scans the current week's daily reports, deduplicates bullet points across days, and writes a formatted summary in one shot
+- **Smart section handling** — omits empty sections (e.g. no issues this week) rather than leaving placeholders
+- **Windows launcher** — `start.bat` creates today's note and opens it immediately; shows a clear error if Python is missing
+- **No dependencies** — standard library only
 
-- File name: `YYYY-MM-DD.txt`
-- Pre-filled template with sections for today's work, issues, and tomorrow's plan
-- Safe to run multiple times — will not overwrite an existing file
+## Usage
 
-**Usage**
-```
+**Create today's note**
+```bash
 python create_daily_note.py
 ```
+Creates `notes/YYYY-MM-DD.txt` with sections for today's work, blockers, and tomorrow's plan. Safe to run multiple times.
 
----
+**Generate this week's report**
+```bash
+python weekly_report.py
+```
+Reads `日報存档/YYYY-MM-DD_日報.md` for each day Mon–Fri, merges them, and writes `日報存档/週報_YYYY-MM-DD.md`. Prints the full report to stdout.
 
-### `weekly_report.py` — Weekly Report Generator
-Reads daily report files (`YYYY-MM-DD_日報.md`) from the `日報存档/` folder for the current Monday–Friday, then merges them into a single weekly report.
-
-- Extracts and deduplicates bullet points from each day
-- Omits the Issues section if there are no items
-- Takes next week's plan from the last available day's "Tomorrow" section
-- Saves the report as `週報_YYYY-MM-DD.md` (keyed to Monday's date)
-
-**Expected daily report format**
+Expected daily report format:
 ```
 【本日実施内容】
 ・...
@@ -41,41 +39,24 @@ Reads daily report files (`YYYY-MM-DD_日報.md`) from the `日報存档/` folde
 ・...
 ```
 
-**Usage**
-```
-python weekly_report.py
-```
+**One-click launcher (Windows)**
 
----
-
-### `start.bat` — One-Click Launcher (Windows)
-Double-click to run `create_daily_note.py` and automatically open today's note file.  
-Gives a clear error message if Python is not installed.
-
-## Requirements
-
-- Python 3.8+
-- Windows (for `start.bat`; the Python scripts work on any OS)
+Double-click `start.bat` — creates today's note and opens it. The window stays open so you can see the result.
 
 ## Setup
 
-```
-git clone https://github.com/<your-username>/workplace-automation-toolkit
+```bash
+git clone https://github.com/wanjiaming473-cpu/workplace-automation-toolkit
 cd workplace-automation-toolkit
+python create_daily_note.py
 ```
 
-No external dependencies — standard library only.
+Requires Python 3.8+. No packages to install.
 
-## Folder Structure
+## Roadmap
 
-```
-workplace-automation-toolkit/
-├── create_daily_note.py   # daily note creator
-├── weekly_report.py       # weekly report generator
-├── start.bat              # Windows launcher
-├── notes/                 # auto-created; stores daily notes (.txt)
-└── 日報存档/               # daily reports read by weekly_report.py
-```
+- **Anomaly detection** — warn when a note file exists but key sections are blank, so nothing slips through at end of day
+- **Work pattern analytics** — parse bullet points across all daily reports to surface time distribution by work type (investigation, documentation, meetings, etc.)
 
 ## License
 
